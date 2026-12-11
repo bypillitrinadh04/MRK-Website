@@ -1,0 +1,701 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MRK Website | Home Services</title>
+    <meta name="description" content="MRK Website - Book trusted home cleaning, repair, plumbing, and beauty services.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f8fc;
+            color: #20202a;
+        }
+
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 12px rgba(0,0,0,.06);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            color: #6338c5;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 25px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #6338c5;
+        }
+
+        .hero {
+            padding: 75px 7%;
+            background: linear-gradient(120deg, #eee8ff, #f8f4ff);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .hero-content {
+            max-width: 570px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            color: #242039;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #6338c5;
+        }
+
+        .hero p {
+            color: #626071;
+            line-height: 1.7;
+            font-size: 17px;
+            margin-bottom: 25px;
+        }
+
+        .hero-image {
+            width: 42%;
+            min-width: 280px;
+            max-width: 470px;
+            border-radius: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            background: white;
+            padding: 8px;
+            border-radius: 10px;
+            max-width: 510px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.08);
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            padding: 14px;
+            font-size: 15px;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            background: #6338c5;
+            color: white;
+            padding: 13px 22px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #4d28a5;
+        }
+
+        section {
+            padding: 65px 7%;
+        }
+
+        .section-heading {
+            margin-bottom: 30px;
+        }
+
+        .section-heading h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .section-heading p {
+            color: #777;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 13px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,.06);
+            transition: transform .2s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 165px;
+            object-fit: cover;
+        }
+
+        .service-info {
+            padding: 17px;
+        }
+
+        .service-info h3 {
+            margin-bottom: 9px;
+            font-size: 18px;
+        }
+
+        .service-info p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            color: #6338c5;
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
+
+        .service-info button {
+            width: 100%;
+        }
+
+        .why-us {
+            background: #eee8ff;
+        }
+
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .benefit {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+        }
+
+        .benefit h3 {
+            color: #6338c5;
+            margin-bottom: 12px;
+        }
+
+        .benefit p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .booking-section {
+            background: white;
+        }
+
+        .booking-form {
+            max-width: 650px;
+            margin: auto;
+            background: #faf9ff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,.06);
+        }
+
+        .booking-form h2 {
+            margin-bottom: 10px;
+            color: #6338c5;
+        }
+
+        .booking-form > p {
+            color: #777;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        .booking-form button {
+            width: 100%;
+            padding: 15px;
+        }
+
+        #confirmation {
+            display: none;
+            background: #e8fff1;
+            color: #146c3a;
+            border: 1px solid #a5e8bd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 18px;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #201638;
+            color: white;
+            padding: 40px 7%;
+            text-align: center;
+        }
+
+        footer p {
+            color: #d2c9e5;
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 900px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .hero-image {
+                width: 100%;
+            }
+
+            .search-box {
+                margin: auto;
+            }
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .services-grid,
+            .benefits {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 45px 5%;
+            }
+
+            .booking-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MRK Website</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#booking">Book Now</a>
+    </nav>
+</header>
+
+<!-- HOME SECTION -->
+<div class="hero" id="home">
+
+    <div class="hero-content">
+        <h1>Professional Home Services, <span>Made Easy.</span></h1>
+
+        <p>
+            Book trusted professionals for cleaning, repairs,
+            plumbing, AC servicing and more. Quality service
+            at your convenience.
+        </p>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search cleaning, plumbing, AC..."
+                aria-label="Search services"
+            >
+            <button onclick="searchServices()">Search</button>
+        </div>
+    </div>
+
+    <img
+        class="hero-image"
+        src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=900"
+        alt="Professional home cleaning service"
+    >
+
+</div>
+
+<!-- SERVICES SECTION -->
+<section id="services">
+
+    <div class="section-heading">
+        <h2>Our Popular Services</h2>
+        <p>Choose a service and book a professional.</p>
+    </div>
+
+    <div class="services-grid" id="servicesGrid">
+
+        <div class="service-card" data-name="Home Cleaning">
+            <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600" alt="Home cleaning">
+            <div class="service-info">
+                <h3>Home Cleaning</h3>
+                <p>Professional home cleaning services.</p>
+                <div class="price">Starting at ₹499</div>
+                <button onclick="bookService('Home Cleaning')">Book Now</button>
+            </div>
+        </div>
+
+        <div class="service-card" data-name="Electrician">
+            <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600" alt="Electrician">
+            <div class="service-info">
+                <h3>Electrician</h3>
+                <p>Electrical repairs and installation.</p>
+                <div class="price">Starting at ₹299</div>
+                <button onclick="bookService('Electrician')">Book Now</button>
+            </div>
+        </div>
+
+        <div class="service-card" data-name="AC Service">
+            <img src="https://images.unsplash.com/photo-1631545806609-1b3b6e9f6b0c?w=600" alt="Air conditioner service">
+            <div class="service-info">
+                <h3>AC Service</h3>
+                <p>AC cleaning and maintenance.</p>
+                <div class="price">Starting at ₹599</div>
+                <button onclick="bookService('AC Service')">Book Now</button>
+            </div>
+        </div>
+
+        <div class="service-card" data-name="Plumbing">
+            <img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=600" alt="Plumbing service">
+            <div class="service-info">
+                <h3>Plumbing</h3>
+                <p>Tap, pipe and bathroom repairs.</p>
+                <div class="price">Starting at ₹249</div>
+                <button onclick="bookService('Plumbing')">Book Now</button>
+            </div>
+        </div>
+
+        <div class="service-card" data-name="Painting">
+            <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=600" alt="Painting service">
+            <div class="service-info">
+                <h3>Painting</h3>
+                <p>Professional home painting services.</p>
+                <div class="price">Starting at ₹999</div>
+                <button onclick="bookService('Painting')">Book Now</button>
+            </div>
+        </div>
+
+        <div class="service-card" data-name="Carpentry">
+            <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=600" alt="Carpentry service">
+            <div class="service-info">
+                <h3>Carpentry</h3>
+                <p>Furniture assembly and wood repairs.</p>
+                <div class="price">Starting at ₹399</div>
+                <button onclick="bookService('Carpentry')">Book Now</button>
+            </div>
+        </div>
+
+        <div class="service-card" data-name="Pest Control">
+            <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=600" alt="Home maintenance">
+            <div class="service-info">
+                <h3>Pest Control</h3>
+                <p>Home pest inspection and treatment.</p>
+                <div class="price">Starting at ₹699</div>
+                <button onclick="bookService('Pest Control')">Book Now</button>
+            </div>
+        </div>
+
+        <div class="service-card" data-name="Bathroom Cleaning">
+            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600" alt="Bathroom cleaning">
+            <div class="service-info">
+                <h3>Bathroom Cleaning</h3>
+                <p>Deep bathroom cleaning services.</p>
+                <div class="price">Starting at ₹349</div>
+                <button onclick="bookService('Bathroom Cleaning')">Book Now</button>
+            </div>
+        </div>
+
+    </div>
+
+    <p id="noResults" style="display:none; margin-top:25px;">
+        No matching services found. Try another search.
+    </p>
+
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-us" id="about">
+
+    <div class="section-heading">
+        <h2>Why Choose MRK Website?</h2>
+        <p>Making home services easier and more convenient.</p>
+    </div>
+
+    <div class="benefits">
+
+        <div class="benefit">
+            <h3>Trusted Professionals</h3>
+            <p>Our goal is to connect customers with reliable service professionals.</p>
+        </div>
+
+        <div class="benefit">
+            <h3>Easy Booking</h3>
+            <p>Choose your service and submit your booking request in a few steps.</p>
+        </div>
+
+        <div class="benefit">
+            <h3>Convenient Service</h3>
+            <p>Request services at a date and time that suits your schedule.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BOOKING SECTION -->
+<section class="booking-section" id="booking">
+
+    <form class="booking-form" id="bookingForm">
+
+        <h2>Book a Service</h2>
+        <p>Fill in your details to submit a booking request.</p>
+
+        <div class="form-group">
+            <label for="customerName">Full Name</label>
+            <input
+                type="text"
+                id="customerName"
+                placeholder="Enter your name"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input
+                type="tel"
+                id="phone"
+                placeholder="Enter your phone number"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="service">Select Service</label>
+            <select id="service" required>
+                <option value="">Choose a service</option>
+                <option>Home Cleaning</option>
+                <option>Electrician</option>
+                <option>AC Service</option>
+                <option>Plumbing</option>
+                <option>Painting</option>
+                <option>Carpentry</option>
+                <option>Pest Control</option>
+                <option>Bathroom Cleaning</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="date">Preferred Date</label>
+            <input type="date" id="date" required>
+        </div>
+
+        <div class="form-group">
+            <label for="time">Preferred Time</label>
+            <select id="time" required>
+                <option value="">Choose a time</option>
+                <option>9 AM - 12 PM</option>
+                <option>12 PM - 3 PM</option>
+                <option>3 PM - 6 PM</option>
+                <option>6 PM - 8 PM</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="address">Service Address</label>
+            <textarea
+                id="address"
+                placeholder="Enter your complete address"
+                required
+            ></textarea>
+        </div>
+
+        <button type="submit">Submit Booking Request</button>
+
+        <div id="confirmation" role="status"></div>
+
+    </form>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>MRK Website</h2>
+
+    <p>Your trusted home service booking platform.</p>
+
+    <p>© 2026 MRK Website. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+    // Search services
+    function searchServices() {
+
+        const search = document
+            .getElementById("searchInput")
+            .value.toLowerCase().trim();
+
+        const cards = document.querySelectorAll(".service-card");
+        let found = 0;
+
+        cards.forEach(card => {
+
+            const name = card.dataset.name.toLowerCase();
+
+            if (name.includes(search)) {
+                card.style.display = "block";
+                found++;
+            } else {
+                card.style.display = "none";
+            }
+
+        });
+
+        document.getElementById("noResults").style.display =
+            found === 0 ? "block" : "none";
+
+        document.getElementById("services").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    // Select a service and open booking form
+    function bookService(serviceName) {
+
+        document.getElementById("service").value = serviceName;
+
+        document.getElementById("booking").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+    // Submit booking request
+    document
+        .getElementById("bookingForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("customerName").value;
+            const service = document.getElementById("service").value;
+            const date = document.getElementById("date").value;
+
+            const confirmation =
+                document.getElementById("confirmation");
+
+            confirmation.style.display = "block";
+
+            confirmation.innerHTML =
+                "<strong>Booking request prepared!</strong><br>" +
+                "Customer: " + escapeHTML(name) + "<br>" +
+                "Service: " + escapeHTML(service) + "<br>" +
+                "Date: " + escapeHTML(date) +
+                "<br><br>This is a demo. Your booking has not been sent to a service provider.";
+
+            confirmation.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+
+        });
+
+    // Safely display customer text
+    function escapeHTML(value) {
+        return value.replace(/[&<>"']/g, function(char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+        });
+    }
+
+    // Set minimum booking date to today
+    document.getElementById("date").min =
+        new Date().toLocaleDateString("en-CA");
+
+</script>
+
+</body>
+</html>
